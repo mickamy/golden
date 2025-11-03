@@ -64,6 +64,16 @@ golden.Assert(t, got, golden.WithName("custom"))
 
 Creates `.snapshot/custom.json`.
 
+### Custom snapshot directory
+
+Snapshots are written under `.snapshot/` by default. You can point them somewhere else with the flag supplied to `go test`:
+
+```bash
+go test ./... -args --golden.dir=testdata/snapshots
+```
+
+This stores snapshots under `testdata/snapshots/`.
+
 ## Philosophy
 
 Golden files are useful for complex structured output tests. This package focuses on:
